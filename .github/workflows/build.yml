@@ -39,9 +39,9 @@ jobs:
           key: ${{ runner.os }}-${{ github.sha }}
           restore-keys: ${{ runner.os }}
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          packages: tools ndk;29.0.13599879 cmake;4.0.2
+          packages: tools emulator ndk;29.0.13599879 cmake;4.0.2
           log-accepted-android-sdk-licenses: false
       - name: Build with Gradle
         run: |
