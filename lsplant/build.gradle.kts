@@ -82,7 +82,7 @@ cmaker {
             "-Werror",
             "-Wno-gnu-string-literal-operator-template",
         )
-        abiFilters("arm64-v8a")
+        abiFilters("armeabi-v7a", "arm64-v8a", "x86", "x86_64", "riscv64")
         cppFlags += flags
         cFlags += flags
     }
@@ -201,5 +201,6 @@ publishing {
                 }
             }
         }
+        mavenLocal()
     }
 }
