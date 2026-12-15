@@ -303,8 +303,10 @@ bool InitNative(JNIEnv *env, const HookHandler &handler) {
         return false;
     }
 
+    int sdk_int = GetAndroidApiLevel();
+
     // This should always be the last one
-    if (IsJavaDebuggable(env)) {
+    if (IsJavaDebuggable(env) && sdk_int < __ANDROID_API_T__) {
         // Make the runtime non-debuggable as a workaround
         // when ShouldUseInterpreterEntrypoint inlined
         Runtime::Current()->SetJavaDebuggable(Runtime::RuntimeDebugState::kNonJavaDebuggable);

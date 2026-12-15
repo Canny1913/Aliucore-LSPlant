@@ -57,6 +57,21 @@ export class Instrumentation {
             backup(thiz, MaybeUseBackupMethod(art_method, nullptr));
         };
 
+    inline static auto InstallStubsForMethod_ =
+            "_ZN3art15instrumentation15Instrumentation21InstallStubsForMethodEPNS_9ArtMethodE"_sym.hook->*[]
+                    <MemBackup auto backup>
+                    (Instrumentation *thiz, ArtMethod *art_method) static -> void {
+                auto backup_method = MaybeUseBackupMethod(art_method, nullptr);
+                if (IsDeoptimized(backup_method)) {
+                    LOGV("skip install stub on deoptimized method %s",
+                         backup_method->PrettyMethod(true).c_str());
+                    return;
+                }
+                backup(thiz, backup_method);
+            };
+
+
+
 public:
     static bool Init(JNIEnv *env, const HookHandler &handler) {
         if (!IsJavaDebuggable(env)) [[likely]] {
@@ -67,6 +82,10 @@ public:
             if (!handler(ReinitializeMethodsCode_, InitializeMethodsCode_, UpdateMethodsCodeToInterpreterEntryPoint_)) {
                 return false;
             }
+        }
+
+        if (!handler(InstallStubsForMethod_)) {
+            return false;
         }
         return true;
     }

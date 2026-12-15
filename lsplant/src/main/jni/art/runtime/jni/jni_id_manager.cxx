@@ -23,12 +23,22 @@ private:
         }
         return backup(thiz, method);
     };
+    inline static auto EncodeGenericIdWithMirror_ =
+            "_ZN3art3jni12JniIdManager15EncodeGenericIdINS_9ArtMethodEEEmNS_6HandleINS_6mirror5ClassEEENS_16ReflectiveHandleIT_EE"_sym.hook->*[]
+                    <MemBackup auto backup>
+                    (JniIdManager *thiz, Handle<mirror::Class> clazz, ReflectiveHandle<ArtMethod> method) static -> uintptr_t {
+                if (auto target = IsBackup(method.Get()); target) {
+                    LOGD("get generic id for %s", method.Get()->PrettyMethod().c_str());
+                    method.Set(target);
+                }
+                return backup(thiz, clazz, method);
+            };
 
 public:
     static bool Init(JNIEnv *env, const HookHandler &handler) {
         int sdk_int = GetAndroidApiLevel();
         if (sdk_int >= __ANDROID_API_R__) {
-            if (IsJavaDebuggable(env) && !handler(EncodeGenericId_)) {
+            if (IsJavaDebuggable(env) && !handler(EncodeGenericId_, EncodeGenericIdWithMirror_)) {
                 LOGW("Failed to hook EncodeGenericId, attaching debugger may crash the process");
             }
         }
