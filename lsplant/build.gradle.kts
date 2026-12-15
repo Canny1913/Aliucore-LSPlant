@@ -82,7 +82,7 @@ cmaker {
             "-Werror",
             "-Wno-gnu-string-literal-operator-template",
         )
-        abiFilters("armeabi-v7a", "arm64-v8a", "x86", "x86_64", "riscv64")
+        abiFilters("arm64-v8a")
         cppFlags += flags
         cFlags += flags
     }
@@ -127,8 +127,8 @@ println("${rootProject.name} version: $ver")
 publishing {
     publications {
         fun MavenPublication.setup() {
-            group = "com.aliucord.lsplant"
-            version = "6.4-aliucord.4"
+            group = "io.github.canny1913.lsplant"
+            version = "6.5"
             pom {
                 name.set("LSPlant")
                 description.set("A hook framework for Android Runtime (ART)")
