@@ -176,10 +176,10 @@ publishing {
         }
     }
     repositories {
-        val username = System.getenv("MAVEN_USERNAME")
-        val password = System.getenv("MAVEN_PASSWORD")
-        val releaseUsername = System.getenv("MAVEN_RELEASE_USERNAME")
-        val releasePassword = System.getenv("MAVEN_RELEASE_PASSWORD")
+        val username = System.getenv("MAVEN_USERNAME")?.takeIf(String::isNotEmpty)
+        val password = System.getenv("MAVEN_PASSWORD")?.takeIf(String::isNotEmpty)
+        val releaseUsername = System.getenv("MAVEN_RELEASE_USERNAME")?.takeIf(String::isNotEmpty)
+        val releasePassword = System.getenv("MAVEN_RELEASE_PASSWORD")?.takeIf(String::isNotEmpty)
 
         if (releaseUsername != null && releasePassword != null) {
             maven {
