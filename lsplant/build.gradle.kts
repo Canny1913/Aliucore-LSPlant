@@ -128,7 +128,7 @@ publishing {
     publications {
         fun MavenPublication.setup() {
             group = "io.github.canny1913.lsplant"
-            version = "6.5"
+            version = "6.4-aliucord.5"
             pom {
                 name.set("LSPlant")
                 description.set("A hook framework for Android Runtime (ART)")
